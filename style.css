@@ -1,0 +1,201 @@
+:root {
+    --primary-color: #f0e68c; /* Amarillo claro */
+    --background-dark: #110f2c;
+    --background-light: #1c1a40;
+    --sunflower-petal-color: #FFD700; /* Amarillo girasol brillante */
+    --sunflower-center-color: #4A2C00; /* Marrón oscuro */
+    --stem-color: #388E3C; /* Verde tallo */
+    --leaf-color: #66BB6A; /* Verde hoja */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(180deg, var(--background-dark) 0%, var(--background-light) 100%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative; /* Para las partículas */
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    z-index: 2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centrar verticalmente */
+    height: 100%; /* Ocupar toda la altura disponible */
+    width: 100%;
+}
+
+.title {
+    font-size: 3em;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 30px #ffd700;
+    animation: pulse 1.5s infinite alternate ease-in-out;
+    margin-bottom: 20px; /* Más espacio debajo del título */
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+.message-container {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 10px 25px; /* Ajuste de padding */
+    margin-top: 20px;
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.5); /* Sombra más sutil y amarilla */
+    display: inline-block; /* Para que el contenedor se ajuste al contenido */
+}
+
+.message {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+/* --- Agrupación y Posicionamiento de Girasoles --- */
+.flowers-wrapper {
+    position: absolute;
+    bottom: 10%; /* Posicionar el grupo más arriba del borde inferior */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex; /* Usar flexbox para organizar las flores */
+    align-items: flex-end; /* Alinear las bases de los tallos */
+    gap: 15px; /* Espacio entre los girasoles */
+    perspective: 1000px; /* Para posibles efectos 3D sutiles */
+}
+
+.sunflower {
+    position: relative; /* Para que los pétalos y centro se posicionen con respecto a la flor */
+    width: 90px; /* Tamaño base */
+    height: 90px;
+    animation: float 4s ease-in-out infinite;
+    z-index: 10;
+    /* Ajustes individuales de posición y rotación */
+}
+
+.sunflower.pos-1 { left: -30px; transform: rotate(-10deg) translateY(0); animation-delay: 0.3s; }
+.sunflower.pos-2 { left: -10px; bottom: -5px; transform: rotate(5deg) scale(0.85) translateY(0); animation-delay: 0.8s; }
+.sunflower.pos-3 { left: 10px; bottom: 0; transform: rotate(0deg) scale(1.1) translateY(0); animation-delay: 0s; } /* La flor central/principal */
+.sunflower.pos-4 { left: 30px; bottom: -10px; transform: rotate(-5deg) scale(0.8) translateY(0); animation-delay: 0.5s; }
+.sunflower.pos-5 { left: 50px; bottom: 5px; transform: rotate(15deg) translateY(0); animation-delay: 1.2s; }
+
+
+.sunflower.smaller {
+    transform: scale(0.75) translateY(0);
+    width: 70px;
+    height: 70px;
+}
+.sunflower.large {
+    transform: scale(1.1) translateY(0);
+    width: 100px;
+    height: 100px;
+}
+
+
+/* Centro del girasol */
+.sunflower .center {
+    position: absolute;
+    width: 45%; /* Ligeramente más grande */
+    height: 45%;
+    background-color: var(--sunflower-center-color);
+    border-radius: 50%;
+    top: 27.5%; /* Centrado visualmente */
+    left: 27.5%;
+    z-index: 2;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6); /* Sombra más profunda para el centro */
+}
+
+/* Pétalos del girasol */
+.sunflower .petal {
+    position: absolute;
+    background-color: var(--sunflower-petal-color);
+    width: 40%;
+    height: 75%; /* Más alargados */
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    top: 12.5%; /* Posicionamiento ajustado */
+    left: 30%;
+    transform-origin: center 50%;
+    z-index: 1;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2), 0 0 8px rgba(255, 255, 0, 0.3); /* Sombra con brillo amarillo */
+}
+
+/* Rotación de cada pétalo */
+.petal-1 { transform: rotate(0deg); }
+.petal-2 { transform: rotate(45deg); }
+.petal-3 { transform: rotate(90deg); }
+.petal-4 { transform: rotate(135deg); }
+.petal-5 { transform: rotate(180deg); }
+.petal-6 { transform: rotate(225deg); }
+.petal-7 { transform: rotate(270deg); }
+.petal-8 { transform: rotate(315deg); }
+
+/* Tallo */
+.sunflower .stem {
+    position: absolute;
+    width: 8px;
+    height: 120px; /* Más largo */
+    background-color: var(--stem-color);
+    bottom: -110px; /* Más abajo para un tallo más visible */
+    left: calc(50% - 4px);
+    z-index: 0;
+    border-radius: 5px;
+}
+
+/* Hojas */
+.sunflower .leaf {
+    position: absolute;
+    width: 45px; /* Más grandes */
+    height: 25px;
+    background-color: var(--leaf-color);
+    border-radius: 0 50% 50% 50%;
+    z-index: 0;
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+}
+
+.sunflower .leaf-left {
+    bottom: -70px; /* Posición ajustada */
+    left: calc(50% - 40px);
+    transform: rotate(45deg);
+}
+
+.sunflower .leaf-right {
+    bottom: -90px; /* Posición ajustada */
+    left: calc(50% + 5px);
+    transform: rotate(-45deg) scaleX(-1);
+}
+
+/* Animación de flotación para las flores */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Animación de partículas de fondo (estrellas) */
+.particle {
+    position: absolute;
+    background-color: #ffd700;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 5px #ffd700;
+    animation: twinkle 5s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); } /* Estrellas aparecen y desaparecen con escalado */
+    50% { opacity: 1; transform: scale(1); }
+}
